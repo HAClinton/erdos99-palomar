@@ -1,0 +1,19 @@
+# Palomar's own complete check, run from this repository before the submission. It stands on the branch `preflight`, so that `main` holds only the package.
+# COMMIT is replaced by the full commit of `main` to be submitted when the branch is made. Pipeline: PalomarRegistry/PalomarSubmission, main of 2026-12-24.
+name: Palomar preflight
+on:
+  push:
+    branches: [preflight]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@063828e4d5a13cb3a5f7a5f853b3c320e2d980dc
+    with:
+      repository: ${{ github.repository }}
+      commit: d65c666bfa364e664b09b09777c96bbaf86283f7
+      pipeline_commit: 063828e4d5a13cb3a5f7a5f853b3c320e2d980dc
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
