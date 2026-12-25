@@ -1,0 +1,155 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 99 for all large n"
+  description: >-
+    A proof in Lean 4 that for all sufficiently large n every set of n points in the plane with least distance 1 and the least possible
+    diameter contains three points at mutual distances 1, an equilateral triangle of side 1. This answers Erdős Problem 99, which asks the
+    question for all sufficiently large n. No explicit bound for n is given, and nothing is said about any particular n. The proof reduces
+    the question to a finite computation: two finite certificates, which Lean's kernel checks by computing, give a lower bound for the cost
+    per unit of length of a boundary between two directions of the triangular lattice.
+  authors:
+    - "Hunter Clinton"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Hunter Clinton"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "52C15"]
+
+sources:
+  - title: "Erdős Problem 99"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/99"
+    type: "other"
+    location: "https://www.erdosproblems.com/99"
+    relationship: "other"
+    note: >-
+      The page poses the question; the theorem answers it with yes for all sufficiently large n. It holds no proof that this work follows.
+    author_endorsement: "n/a"
+  - title: "Some problems in number theory, combinatorics and combinatorial geometry"
+    authors:
+      - "Paul Erdős"
+    id: "Math. Pannon. 5 (1994), no. 2, 261-269"
+    type: "paper"
+    relationship: "background"
+    note: "One of the papers in which Erdős posed the question. It holds no proof."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 99 for all large n: a Lean proof (version 1.2.0, with a written proof)"
+    authors:
+      - "Hunter Clinton"
+    id: "https://doi.org/10.5281/zenodo.25620199"
+    type: "other"
+    location: "https://github.com/HAClinton/erdos99-lean"
+    relationship: "adapts"
+    note: >-
+      The same theorem, proof and certificates for Lean 4.33.1. This repository converts it to the module system, to Lean 4.37.1 and to
+      Mathlib alone. The written proof there uses other certificates and isn't followed in every place.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Unit triangles in planar sets of least diameter"
+    authors:
+      - "Anonymous"
+    id: "https://github.com/Bruhder101/erdos-99-partial-results (commit 535ca0edd228)"
+    type: "paper"
+    location: "https://github.com/Bruhder101/erdos-99-partial-results"
+    relationship: "adapts"
+    note: >-
+      A draft of December 2026. The reduction to the last case (folders E99Hoop/SecOne, E99Hoop/LargeCell and E99Hoop/Close) formalizes this
+      reduction, with explicit constants and in places other proofs. Its author has not endorsed this work.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 99 with finite multiplicity"
+    authors:
+      - "Naveen Stewart"
+    id: "https://doi.org/10.5281/zenodo.23387136"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Claims the statement for those large n that have only finitely many optimal sets up to congruence. Lean files of the development that
+      belongs to it are used here through erdos99-reduction (see related_formalizations).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures (commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, FormalConjectures/ErdosProblems/99.lean)"
+    relationship: "adapts"
+    note: >-
+      Holds the statement as an open question, without a proof. Its two definitions and its statement are written out in
+      Erdos99Lean/PlaneStatement.lean; Challenge.lean says the same over Mathlib alone.
+  - id: "https://github.com/factory-ahmet-demirbas/erdos99-reduction (commit 6ac62e9246e8433fd5cec887b956282201c992be)"
+    relationship: "builds-on"
+    note: >-
+      Prepared by AI agents (Factory Droid). Fifteen of its files stand in Reduction/ and SkeletonChain/, converted to the module system and
+      to Lean 4.37.1; a few files of ours adapt proofs of it (NOTICE lists them).
+  - id: "https://github.com/Naveen18888/Erdos-99-Partial (commit d2bab08b0fbd5537310ec2e859107bbc042dd64d)"
+    relationship: "builds-on"
+    note: "A development by Naveen Stewart, whose text the project before this one contains and adapts."
+  - id: "https://github.com/lefttosolve2/open-math-agents (reductions of Erdos99.erdos_99)"
+    relationship: "independent"
+    note: >-
+      Lean reductions of the same statement, credited there to several accounts, which lead to open statements. One lemma of
+      SkeletonChain/SkeletonEHyp.lean follows a lemma from there (NOTICE.erdos99-reduction); nothing else of it is used.
+  - id: "https://github.com/HAClinton/erdos99-lean"
+    relationship: "adapts"
+    note: "The edition of the same proof for Lean 4.33.1 (version 1.2.0), from which this one was converted."
+
+status:
+  scope: >-
+    The theorem is proved for all sufficiently large n, without an explicit bound. It isn't proved, and nothing is said, for any particular n;
+    for n = 4 the statement is false. No hypotheses are left open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (several models)", "OpenAI Codex", "Google Gemini"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the mathematics, the Lean code, the certificates and the texts under the author's direction. Codex, asked by the
+        author, contributed parts of the mathematics and read most of an earlier version of the written proof. Gemini was asked about partial
+        questions; by our records none of its results is used in the proof.
+      cost:
+        wall_time: "29 November to 25 December 2026"
+        hardware: "one rented machine with 12 cores and 94 GB of memory for the builds, and a personal computer"
+      prompting_notes: "n/a"
+  notes: >-
+    The author chose the problem, set the goals and the rules of checking, decided at the main points, and is responsible for what is published
+    here. The author is not a professional mathematician and has not personally checked the mathematics; the claim rests on Lean's kernel.
+    No AI system is an author.
+
+fidelity:
+  divergences: >-
+    The Lean statement says "there is an N such that for every n ≥ N", with least distance exactly 1. For n ≥ 2 the version with "at least 1"
+    has the same optimal sets (an argument by hand, not part of the Lean proof). The definition of least distance 1 asks for two points at
+    distance 1, so sets of fewer than two points don't count.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI sessions of the same project (Anthropic Claude)"
+  notes: >-
+    No journal has refereed this work and no mathematician has reviewed it. The statement was compared with that of formal-conjectures by a
+    proof in Lean 4.33.1 that the two are equivalent. A separate AI session of the
+    same project read this edition's files, texts and records; it ran no Lean. This edition passed a complete build from source on
+    Lean 4.37.1 and a second pass of Lean's kernel over the whole exported proof, and con-ron accepted the same export whole, 98,310
+    declarations (README.md, section 4).
+
+alignment:
+  namespace: "ErdosProblem99"
+  statements:
+    - source: "Erdős Problem 99, for all sufficiently large n"
+      lean: "ErdosProblem99.erdos_99"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        MinDistOne says that any two points of the set are at distance at least 1 and some two at distance exactly 1. An optimal set is one whose
+        diameter is at most that of every set of the same size with this property. The conclusion names three points of the set at mutual distances 1.
+
+acknowledgements: >-
+  Formal-conjectures (Google DeepMind) for the statement; erdos99-reduction (Factory Droid) and Erdos-99-Partial (Naveen Stewart); the anonymous
+  draft named above; the archive of C. Davis and contributors (https://github.com/1337isnot1337/erdos-99); Lean and Mathlib.

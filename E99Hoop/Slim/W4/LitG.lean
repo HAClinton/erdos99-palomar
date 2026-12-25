@@ -1,0 +1,29 @@
+module
+
+public import E99Hoop.Slim.W4.PosF
+
+@[expose] public section
+
+/-!
+# The scalars of the test `posG` as literals
+
+`Σ_(y<24) 2^(42 y) · 32312 cos(15° q y)` and the same with the sine, rounded values of `cT`, `sT`, for `q = 0 … 3`, sign and size. Written by a script;
+`cosC_ok` and `sinC_ok` in `PackG.lean` check them against the definition.
+-/
+
+set_option autoImplicit false
+
+namespace E99Hoop.Slim.W4
+
+open E99Hoop.Slim.S02.Lev
+
+def cosC : List SI := [⟨false, 0x1f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e380000001f8e00000007e38⟩,
+  ⟨false, 0x1e7ac0000006d4f000000165000000003f1c000000082abfffffffffffffffff7d53ffffffc0e3ffffffe9affffffff92b0ffffffe1853ffffff81c7ffffffe1853ffffff92b0ffffffe9affffffffc0e3fffffff7d540000000000000000082ac0000003f1c000000165000000006d4f0000001e7ac0000007e38⟩,
+  ⟨false, 0x1b53c0000003f1bfffffffffffffffffc0e3ffffffe4ac3ffffff81c7ffffffe4ac3ffffffc0e4000000000000000003f1c0000001b53c0000007e380000001b53c0000003f1bfffffffffffffffffc0e3ffffffe4ac3ffffff81c7ffffffe4ac3ffffffc0e4000000000000000003f1c0000001b53c0000007e38⟩,
+  ⟨false, 0x164ffffffffffffffffffe9affffffff81c7ffffffe9b000000000000000000165000000007e38000000164ffffffffffffffffffe9affffffff81c7ffffffe9b000000000000000000165000000007e38000000164ffffffffffffffffffe9affffffff81c7ffffffe9b000000000000000000165000000007e38⟩]
+def sinC : List SI := [⟨false, 0x0⟩,
+  ⟨true, 0x82ac0000003f1c000000165000000006d4f0000001e7ac0000007e380000001e7ac0000006d4f000000165000000003f1c000000082abfffffffffffffffff7d53ffffffc0e3ffffffe9affffffff92b0ffffffe1853ffffff81c7ffffffe1853ffffff92b0ffffffe9affffffffc0e3fffffff7d540000000000⟩,
+  ⟨true, 0xfc700000006d4f0000001f8e00000006d4f0000000fc6ffffffffffffffffff038fffffff92b0ffffffe071fffffff92b0fffffff039000000000000000000fc700000006d4f0000001f8e00000006d4f0000000fc6ffffffffffffffffff038fffffff92b0ffffffe071fffffff92b0fffffff03900000000000⟩,
+  ⟨true, 0x165000000007e38000000164ffffffffffffffffffe9affffffff81c7ffffffe9b000000000000000000165000000007e38000000164ffffffffffffffffffe9affffffff81c7ffffffe9b000000000000000000165000000007e38000000164ffffffffffffffffffe9affffffff81c7ffffffe9b000000000000⟩]
+
+end E99Hoop.Slim.W4

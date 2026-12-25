@@ -1,0 +1,75 @@
+Erdős Problem 99 for all large n: a Lean proof
+Copyright 2026 Hunter Clinton
+
+Licensed under the Apache License, Version 2.0; the full text is in the file LICENSE. This covers every file of this repository
+except where this notice says otherwise. The parts below come from others, or adapt their work.
+
+1. The folders Reduction/ and SkeletonChain/ (fifteen Lean files)
+------------------------------------------------------------------
+
+    Source:   https://github.com/factory-ahmet-demirbas/erdos99-reduction
+              "Erdős Problem 99 in Lean: the target reduced to one open statement", prepared by AI agents (Factory Droid)
+    Commit:   6ac62e9246e8433fd5cec887b956282201c992be
+    Licence:  Apache License, Version 2.0
+    Changes:  the place of the files (there under SRC/); converted to Lean's module system (the line "module", public imports, one section that
+              opens every definition); the import of formal-conjectures replaced by Erdos99Lean/PlaneStatement.lean; lines that only print removed;
+              single proof steps changed for Lean 4.37.1 and Mathlib v4.37.1. No statement was changed, but that one theorem
+              (no_isContactMinimal_iff in SkeletonChain/ContactMinimal.lean) now names the statement of the problem through its copy in
+              Erdos99Lean/PlaneStatement.lean. A comment at the head of each of the fifteen files says that we changed it.
+
+    Files:    Reduction/Core01.lean, Core02.lean, Core03.lean, DensityBound.lean, RobustInterface.lean
+              SkeletonChain/ContactMinimal.lean, Interface.lean, PointwiseStress.lean, SkeletonEHyp.lean, SkeletonGlue.lean,
+              SkeletonMain.lean, SkeletonRelease.lean, SkeletonSecondOrderA.lean, SkeletonSecondOrderB.lean, StrictStress.lean
+
+That repository's own NOTICE is kept whole in the file NOTICE.erdos99-reduction. It says which of these files contain or adapt text of
+
+    Erdos-99-Partial, a Lean development by Naveen Stewart
+    https://github.com/Naveen18888/Erdos-99-Partial, commit d2bab08b0fbd5537310ec2e859107bbc042dd64d
+    Licence:  Apache License, Version 2.0
+
+and that one lemma of SkeletonChain/SkeletonEHyp.lean follows a lemma by the GitHub user sanchan in
+https://github.com/lefttosolve2/open-math-agents (Apache License, Version 2.0). Where that notice speaks of files under SRC/, site/ or tools/, it describes
+its own repository; of those files only the fifteen above are here.
+
+2. Lean files of ours that adapt text of the same project
+---------------------------------------------------------
+
+    E99Hoop/SecOne/Hop.lean        copied from the section TrackHop of Reduction/Core04.lean of erdos99-reduction (commit 6ac62e9), itself
+                                   adapted from Erdos-99-Partial. Changed: the namespace and the imports.
+    E99Hoop/SecOne/HullRound.lean  one proof (card_corners_ball_le) follows card_hullVertices_ball_le of the same file.
+    E99Hoop/Wall/HalfCell.lean     uses the definitions and the polar coordinates of Reduction/DensityBound.lean.
+    Erdos99Lean/PolyPerimeter.lean one proof (sum_abs_inner_hullPairs_le_width) is adapted from sum_abs_inner_hullPairs_le of Reduction/Core01.lean.
+    Erdos99Lean/M1.lean            one proof (sub_patch_count_of_isPinned) is adapted from skeleton_pinnedCount of SkeletonChain/SkeletonEHyp.lean.
+    Erdos99Lean/Sides.lean         one induction follows euler_ineq of Reduction/Core01.lean.
+    Erdos99Lean/FaceExcess.lean    one proof (IsNormalForm.two_mul_card_diamClass_le) follows unit_pair_count_of_closed of SkeletonChain/StrictStress.lean.
+    Erdos99Lean/NF.lean            two proofs (IsNormalForm.not_in_closed_half_plane, IsNormalForm.exists_three_unit_neighbours) follow
+                                   unit_neighbours_not_in_half_plane and three_unit_neighbours of SkeletonChain/ContactMinimal.lean.
+
+Many other files of E99Hoop/ and Erdos99Lean/ use theorems of the fifteen files through imports. Their heads say so.
+
+Erdos99Lean/Caps.lean: one statement (acute tips) was found first in the archive https://github.com/1337isnot1337/erdos-99 of C. Davis and contributors;
+the proof is ours.
+
+3. Formal-conjectures and Mathlib
+---------------------------------
+
+    Erdos99Lean/PlaneStatement.lean holds two definitions, the statement, a notation and two instances of
+    https://github.com/google-deepmind/formal-conjectures, commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    (FormalConjectures/ErdosProblems/99.lean and FormalConjecturesForMathlib/Geometry/2d.lean),
+    Copyright 2025, 2026 The Formal Conjectures Authors, Apache License, Version 2.0.
+    Changed: the statement is a definition where formal-conjectures has a theorem with an open proof.
+
+The rest of that repository isn't contained here and isn't needed. Lake downloads Mathlib
+(https://github.com/leanprover-community/mathlib4, Apache License, Version 2.0).
+
+4. The draft by Anonymous
+-------------------------
+
+    "Unit triangles in planar sets of least diameter", by Anonymous, December 2026
+    https://github.com/Bruhder101/erdos-99-partial-results, commit 535ca0edd228
+    Copyright (c) 2026 Anonymous
+    Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Section 1 of the written proof in the first edition (text/PROOF_FINAL.md in https://github.com/HAClinton/erdos99-lean) follows this draft. The text there has been
+rewritten, shortened and changed; the paragraph "Credit" at the end of that section and Appendix B.2 say what was taken and what was changed. The Lean files of the folders E99Hoop/SecOne, E99Hoop/LargeCell and E99Hoop/Close formalize that
+section, with explicit constants and in places other proofs. No file of the draft is contained here. Its author has not endorsed this work.
